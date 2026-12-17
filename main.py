@@ -5,7 +5,7 @@ Strategy in one paragraph: most fresh pump.fun coins die, so this bot never
 snipes a launch and never sizes up. It waits for a coin to show broad,
 sustained buying (many distinct buyers, buy-dominated flow, a rising but
 not parabolic price, and a few SOL already in the real reserve), then takes
-a tiny position (about 0.08 SOL, capped by the reserve). Exits are
+a tiny position (about 0.12 SOL, capped by the reserve). Exits are
 mechanical: a hard stop, a trailing stop once a trade is meaningfully in
 profit, a time stop, an inactivity exit, and a sell-pressure exit. If the
 run is ageing and the 20-coin round-trip guardrail is not yet met, entry
@@ -21,8 +21,8 @@ from collections import Counter, deque
 SOL = 1_000_000_000
 
 # --- sizing -------------------------------------------------------------
-BASE_BUY_LAMPORTS = 80_000_000          # 0.08 SOL per position
-STRONG_BUY_LAMPORTS = 120_000_000       # 0.12 SOL on the cleanest setups
+BASE_BUY_LAMPORTS = 120_000_000         # 0.12 SOL per position
+STRONG_BUY_LAMPORTS = 160_000_000       # 0.16 SOL on the cleanest setups
 MIN_BUY_LAMPORTS = 20_000_000           # 0.02 SOL floor (guardrail is 0.01)
 RESERVE_CAP_BPS = 80                    # never order >0.8% of real reserve
 CASH_FLOOR_LAMPORTS = 500_000_000       # stop opening below 0.5 SOL cash
@@ -30,26 +30,26 @@ CASH_FLOOR_LAMPORTS = 500_000_000       # stop opening below 0.5 SOL cash
 # --- entry filters ------------------------------------------------------
 WINDOW_SLOTS = 500                      # ~1.8 min of flow (slots ~0.21s)
 HIST_SLOTS = 3000                       # price history kept per coin
-MIN_REAL_SOL = 2.0                      # liquidity already committed
-MAX_REAL_SOL = 60.0                     # avoid the graduation-zone dump
+MIN_REAL_SOL = 5.0                      # liquidity already committed
+MAX_REAL_SOL = 40.0                     # avoid the graduation-zone dump
 MIN_AGE_SLOTS = 75                      # never buy the launch instant
-MIN_BUY_SOL_WINDOW = 1.0
-MIN_BUY_SHARE = 0.62
-MIN_UNIQUE_BUYERS = 6
-MIN_TRADES_WINDOW = 8
-MIN_MOMENTUM = 0.08                     # price up >=8% over the window
-MAX_MOMENTUM = 1.20                     # but not already parabolic
-MAX_OFF_PEAK = 0.15                     # and not already rolling over
+MIN_BUY_SOL_WINDOW = 3.0
+MIN_BUY_SHARE = 0.72
+MIN_UNIQUE_BUYERS = 12
+MIN_TRADES_WINDOW = 14
+MIN_MOMENTUM = 0.20                     # price up >=20% over the window
+MAX_MOMENTUM = 0.70                     # but not already parabolic
+MAX_OFF_PEAK = 0.10                     # and not already rolling over
 MAX_SINGLE_BUYER_SHARE = 0.55           # broad demand, not one whale
 
 # --- exit rules ---------------------------------------------------------
-STOP_LOSS = -0.14
-TRAIL_ARM = 0.18                        # trailing stop arms at +18%
-TRAIL_GIVEBACK = 0.12                   # exit 12% below the peak price
-TAKE_PROFIT = 0.90                      # bank a near-double outright
-TIME_STOP_SLOTS = 3000                  # ~11 min if not working
-MAX_HOLD_SLOTS = 7500                   # ~27 min hard cap
-INACTIVE_SLOTS = 1000                   # no trades for ~3.6 min: leave
+STOP_LOSS = -0.06
+TRAIL_ARM = 0.08                        # trailing stop arms at +8%
+TRAIL_GIVEBACK = 0.05                   # exit 5% below the peak price
+TAKE_PROFIT = 0.50                      # bank a +50% outright
+TIME_STOP_SLOTS = 900                   # ~3 min if not working
+MAX_HOLD_SLOTS = 2000                   # ~7 min hard cap
+INACTIVE_SLOTS = 500                    # no trades for ~2 min: leave
 SELL_PRESSURE_SHARE = 0.65
 FEE_HAIRCUT = 0.0125                    # protocol+creator fee on the sell
 
